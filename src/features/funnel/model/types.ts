@@ -6,6 +6,7 @@ export type FunnelNodeData = {
   title: string;
   primaryCtaLabel: string;
   nodeType: FunnelNodeType;
+  warning?: boolean;
 };
 
 export type FunnelNode = Node<FunnelNodeData>;
@@ -15,4 +16,3 @@ export type FunnelGraph = {
   nodes: FunnelNode[];
   edges: FunnelEdge[];
 };
-

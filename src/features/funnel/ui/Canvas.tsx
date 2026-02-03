@@ -49,7 +49,7 @@ export default function Canvas({ graph, setNodes, setEdges, salesInvalid, orphan
       const hasWarning = (isSales && salesInvalid) || orphanNodeIds.has(n.id);
       return {
         ...n,
-        className: hasWarning ? "ring-2 ring-amber-200" : undefined,
+        data: { ...n.data, warning: hasWarning },
       };
     });
   }, [graph.nodes, orphanNodeIds, salesInvalid]);

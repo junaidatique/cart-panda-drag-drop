@@ -3,8 +3,7 @@ import { canHaveOutgoing } from "../../model/rules";
 import type { FunnelNodeData } from "../../model/types";
 import BaseNode from "./BaseNode";
 
-export default function DownsellNode({ data, selected }: { data: FunnelNodeData; selected?: boolean }) {
+export default function DownsellNode({ data }: { data: FunnelNodeData }) {
   useDevLogOnce("[DownsellNode::render]");
-  return <BaseNode data={data} showWarning={selected} canHaveOutgoing={canHaveOutgoing(data.nodeType)} />;
+  return <BaseNode data={data} showWarning={data.warning ?? false} canHaveOutgoing={canHaveOutgoing(data.nodeType)} />;
 }
-
